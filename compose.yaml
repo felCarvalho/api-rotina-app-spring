@@ -1,0 +1,43 @@
+services:
+  postgres_backend:
+    image: 'postgres:latest'
+    env_file:
+      - .env.database
+    ports:
+      - '${POSTGRES_PORT_DB_BACKEND}:5432'
+    volumes:
+      - pg_data_db_backend:/var/lib/postgresql
+
+  postgres_keycloak:
+    image: 'postgres:latest'
+    env_file:
+      - .env.database.keycloak
+    ports:
+      - '${POSTGRES_PORT_DB_KEYCLOAK}:5432'
+    volumes:
+      - pg_data_db_keycloak:/var/lib/postgresql
+
+  keycloak:
+    image: 'quay.io/keycloak/keycloak:latest'
+    env_file:
+      - .env.keycloak
+    ports:
+      - '${PORT_KEYCLOAK}:8080'
+    depends_on:
+      - postgres_keycloak
+    command:
+      - 'start-dev'
+
+  redis:
+    image: 'redis:latest'
+    env_file:
+      - .env.red
+    command: [ 'redis-server', '--requirepass', '${REDIS_PASSWORD}' ]
+    ports:
+      - '${REDIS_PORT}:6379'
+
+
+
+volumes:
+  pg_data_db_backend:
+  pg_data_db_keycloak:

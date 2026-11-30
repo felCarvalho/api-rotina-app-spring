@@ -1,5 +1,5 @@
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id VARCHAR(50) PRIMARY KEY ,
     name TEXT NOT NULL ,
     created_at TIMESTAMPTZ NOT NULL ,
@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
 
 );
 
-CREATE TABLE IF NOT EXISTS category (
+CREATE TABLE category (
     id VARCHAR(50) PRIMARY KEY ,
     title TEXT NOT NULL ,
     description TEXT ,
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS category (
 
 );
 
-CREATE TABLE IF NOT EXISTS task (
+CREATE TABLE task (
     id VARCHAR(50) PRIMARY KEY ,
     title TEXT NOT NULL ,
     description TEXT ,
@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS task (
     CONSTRAINT fk_category FOREIGN KEY (category_id) REFERENCES category(id)
 );
 
-CREATE TABLE IF NOT EXISTS credential (
+CREATE TABLE credential (
     id VARCHAR(50) PRIMARY KEY ,
     identifier TEXT NOT NULL ,
     provider TEXT NOT NULL ,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS credential (
 
 );
 
-CREATE TABLE IF NOT EXISTS passHash (
+CREATE TABLE passHash (
     hash TEXT NOT NULL ,
     created_at TIMESTAMPTZ NOT NULL ,
     updated_at TIMESTAMPTZ NOT NULL ,
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS passHash (
 
 );
 
-CREATE TABLE IF NOT EXISTS permission (
+CREATE TABLE permission (
     slug VARCHAR(50) NOT NULL PRIMARY KEY ,
     name VARCHAR(50) NOT NULL ,
     created_at TIMESTAMPTZ NOT NULL ,
@@ -64,7 +64,7 @@ CREATE TABLE IF NOT EXISTS permission (
     deleted_at TIMESTAMPTZ
 );
 
-CREATE TABLE IF NOT EXISTS role (
+CREATE TABLE role (
     slug VARCHAR(50) NOT NULL PRIMARY KEY ,
     name VARCHAR(50) NOT NULL ,
     created_at TIMESTAMPTZ NOT NULL ,
@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS role (
 
 );
 
-CREATE TABLE IF NOT EXISTS refreshToken (
+CREATE TABLE refreshToken (
     id VARCHAR(50) PRIMARY KEY ,
     status VARCHAR(20) NOT NULL CHECK (status IN ('ativo', 'inativo')),
     refreshHash TEXT ,
@@ -85,7 +85,7 @@ CREATE TABLE IF NOT EXISTS refreshToken (
 
 );
 
-CREATE TABLE IF NOT EXISTS rolesPermissions (
+CREATE TABLE rolesPermissions (
     created_at TIMESTAMPTZ NOT NULL ,
     updated_at TIMESTAMPTZ NOT NULL ,
     deleted_at TIMESTAMPTZ ,
@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS rolesPermissions (
     CONSTRAINT fk_permission FOREIGN KEY (permission_id) REFERENCES permission(slug)
 );
 
-CREATE TABLE IF NOT EXISTS userRole (
+CREATE TABLE userRole (
     created_at TIMESTAMPTZ NOT NULL ,
     updated_at TIMESTAMPTZ NOT NULL ,
     deleted_at TIMESTAMPTZ ,

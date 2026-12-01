@@ -25,8 +25,23 @@ public class BaseEntity {
     @Column(name = "deleted_at")
     private Instant deletedAt;
 
+    private Instant now = Instant.now();
+
     public UUID getId() {
         return id;
+    }
+
+    public void setCreate() {
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    public void setUpdate() {
+        this.updatedAt = now;
+    }
+
+    public void setDelete() {
+        this.deletedAt = now;
     }
 
     public Instant getCreatedAt() {

@@ -48,7 +48,6 @@ A API estará disponível em `http://localhost:8080`, e a documentação interat
 | `users` | `Users` | Usuário da aplicação | `id` (UUID, PK), `name` |
 | `category` | `Category` | Categoria de tarefas | `id` (PK), `title`, `description`, `user_id` (FK) |
 | `task` | `Task` | Tarefa da rotina | `id` (PK), `title`, `description`, `status`, `user_id` (FK), `category_id` (FK) |
-| `credential` | `Credential` | Credencial de login | `id` (PK), `identifier`, `provider`, `user_id` (FK) |
 | `passHash` | `PassHash` | Hash da senha do usuário | `user_id` (PK/FK), `hash` |
 | `refreshToken` | `RefreshToken` | Token de renovação de sessão | `id` (PK), `refreshHash`, `status`, `user_id` (FK) |
 | `role` | `Role` | Papel/perfil de acesso | `slug` (PK), `name` |
@@ -65,7 +64,6 @@ Todas as tabelas possuem `created_at`, `updated_at` e `deleted_at` (soft delete)
 | `users` | `category` | 1 : N | `category.user_id` → `users.id` |
 | `users` | `task` | 1 : N | `task.user_id` → `users.id` |
 | `category` | `task` | 1 : N | `task.category_id` → `category.id` |
-| `users` | `credential` | 1 : N | `credential.user_id` → `users.id` |
 | `users` | `passHash` | 1 : 1 | `passHash.user_id` → `users.id` |
 | `users` | `refreshToken` | 1 : N | `refreshToken.user_id` → `users.id` |
 | `users` | `role` | N : N (via `userRole`) | `userRole.user_id` / `userRole.role_id` |

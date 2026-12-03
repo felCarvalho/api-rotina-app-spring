@@ -8,6 +8,5 @@ public interface Role extends CrudRepository<Role, String> {
     @Override
     <S extends Role> Iterable<S> saveAll(Iterable<S> entities);
 
-    @Override
-    Optional<Role> findById(String id);
+    Optional<Role> findBySlug(String slug);
 }

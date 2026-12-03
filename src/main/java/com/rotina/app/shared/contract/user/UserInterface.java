@@ -10,8 +10,9 @@ public interface UserInterface extends CrudRepository<Users, UUID> {
     @Override
     Users save(Users entity);
 
-    Optional<Users> findByUsername(String username);
+    Optional<Users> findByname(String username);
 
     @Override
     Optional<Users> findById(UUID id);
 }
+

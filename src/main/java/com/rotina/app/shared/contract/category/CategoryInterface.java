@@ -12,7 +12,7 @@ public interface CategoryInterface extends CrudRepository<Category, UUID> {
     @Override
     Optional<Category> findById(UUID id);
 
-    Optional<Category> findByCategoryTitle(String Title);
+    Optional<Category> findByTitle(String Title);
 
     @Override
     <S extends Category> S save(S entity);

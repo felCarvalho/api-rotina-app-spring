@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface PasshashInterface  extends CrudRepository<PassHash, UUID> {
-   Optional<PassHash> findById(UUID id);
+   Optional<PassHash> findByUserId(UUID userId);
 
     @Override
     PassHash save(PassHash entity);

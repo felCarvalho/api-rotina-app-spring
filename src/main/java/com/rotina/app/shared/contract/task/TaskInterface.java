@@ -17,6 +17,6 @@ public interface TaskInterface extends CrudRepository<Task, UUID> {
 
     Iterable<Task> findByUserId(UUID id);
 
-    Iterable<Task> findByTaskCategoryId(UUID id);
+    Iterable<Task> findByCategoryId(UUID id);
 
 }

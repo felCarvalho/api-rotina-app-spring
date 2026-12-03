@@ -9,7 +9,4 @@ public interface PermissionInterface extends CrudRepository<Permission, UUID> {
 
     @Override
     <S extends Permission> Iterable<S> saveAll(Iterable<S> entities);
-
-    @Override
-    Permission save(Permission entity);
 }

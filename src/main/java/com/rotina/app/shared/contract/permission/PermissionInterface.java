@@ -1,6 +1,6 @@
 package com.rotina.app.shared.contract.permission;
 
-import com.rotina.app.auth.entity.Permission;
+import com.rotina.app.authorization.entity.Permission;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.UUID;

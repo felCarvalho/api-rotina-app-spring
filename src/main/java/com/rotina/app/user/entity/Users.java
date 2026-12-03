@@ -1,6 +1,6 @@
 package com.rotina.app.user.entity;
 
-import com.rotina.app.auth.entity.UserRole;
+import com.rotina.app.authorization.entity.UserRole;
 import com.rotina.app.shared.baseEntity.BaseEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;

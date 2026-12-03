@@ -1,4 +1,4 @@
-package com.rotina.app.auth.entity;
+package com.rotina.app.authorization.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

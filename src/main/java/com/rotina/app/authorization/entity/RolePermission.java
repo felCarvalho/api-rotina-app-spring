@@ -1,11 +1,9 @@
-package com.rotina.app.auth.entity;
+package com.rotina.app.authorization.entity;
 
 import jakarta.persistence.Entity;
 import com.rotina.app.shared.baseEntity.BaseEntity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-
-import java.util.List;
 
 @Entity
 public class RolePermission extends BaseEntity {

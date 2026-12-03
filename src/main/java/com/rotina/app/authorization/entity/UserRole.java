@@ -1,4 +1,4 @@
-package com.rotina.app.auth.entity;
+package com.rotina.app.authorization.entity;
 
 import com.rotina.app.shared.baseEntity.BaseEntity;
 import com.rotina.app.user.entity.Users;

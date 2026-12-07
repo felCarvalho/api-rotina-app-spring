@@ -19,6 +19,6 @@ public class ProblemDetailRes {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(errorCode.getStatus(), errorCode.getMessage());
         problemDetail.setTitle(errorCode.getTitle());
 
-        return ResponseEntity.status(errorCode.getCode()).body(problemDetail);
+        return ResponseEntity.status(errorCode.getStatus()).body(problemDetail);
     }
 }

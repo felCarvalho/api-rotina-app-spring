@@ -6,12 +6,12 @@ public class ApiException extends RuntimeException {
 
     private final EnumErrorCode errorCode;
 
-    ApiException(EnumErrorCode errorCode) {
+    public ApiException(EnumErrorCode errorCode) {
         super(errorCode.getMessage());
         this.errorCode = errorCode;
     }
 
-    ApiException(EnumErrorCode errorCode, String message) {
+    public ApiException(EnumErrorCode errorCode, String message) {
         super(message);
         this.errorCode = errorCode;
     }

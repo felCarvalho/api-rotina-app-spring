@@ -1,2 +1,2 @@
 ALTER TABLE users
-RENAME COLLUM name TO username;
+RENAME COLLUMN name TO username;

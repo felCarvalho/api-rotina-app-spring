@@ -28,6 +28,10 @@ public class Role {
     @OneToMany(mappedBy = "role")
     private List<RolePermission> rolesPermissions;
 
+    public List<RolePermission> getRolesPermission() {
+        return rolesPermissions;
+    }
+
     public String getName() {
         return name;
     }

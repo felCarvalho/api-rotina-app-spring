@@ -13,6 +13,7 @@ public class Permission {
     private String name;
 
     @Id
+    @Column(unique = true, nullable = false)
     private String slug;
 
     @Column(name = "created_at")

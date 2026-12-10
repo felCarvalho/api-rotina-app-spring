@@ -1,5 +1,6 @@
 package com.rotina.app.authorization.entity;
 
+import com.rotina.app.authorization.entity.rolesPermission.RolePermission;
 import jakarta.persistence.*;
 
 import java.time.Instant;
@@ -10,7 +11,8 @@ public class Role {
 
     private String name;
 
-    @Id
+    @Id()
+    @Column(unique = true, nullable = false)
     private String slug;
 
     @Column(name = "created_at")

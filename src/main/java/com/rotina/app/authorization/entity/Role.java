@@ -1,9 +1,6 @@
 package com.rotina.app.authorization.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.time.Instant;
 import java.util.List;
@@ -52,23 +49,27 @@ public class Role {
         return createdAt;
     }
 
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
+    @Transient
+    private Instant now = Instant.now();
+
+    public void setCreatedAt() {
+        this.createdAt = now;
+        this.updatedAt = now;
     }
 
     public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setUpdatedAt() {
+        this.updatedAt = now;
     }
 
     public Instant getDeletedAt() {
         return deletedAt;
     }
 
-    public void setDeletedAt(Instant deletedAt) {
-        this.deletedAt = deletedAt;
+    public void setDeletedAt() {
+        this.deletedAt = now;
     }
 }

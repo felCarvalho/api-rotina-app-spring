@@ -3,6 +3,7 @@ package com.rotina.app.authorization.entity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 
 import java.time.Instant;
 
@@ -22,6 +23,9 @@ public class Permission {
 
     @Column(name = "deleted_at")
     private Instant deletedAt;
+
+    @Transient
+    private Instant now = Instant.now();
 
     public String getName() {
         return name;
@@ -44,23 +48,24 @@ public class Permission {
     }
 
     public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
+        this.createdAt = now;
+        this.updatedAt = now;
     }
 
     public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setUpdatedAt() {
+        this.updatedAt = now;
     }
 
     public Instant getDeletedAt() {
         return deletedAt;
     }
 
-    public void setDeletedAt(Instant deletedAt) {
-        this.deletedAt = deletedAt;
+    public void setDeletedAt() {
+        this.deletedAt = now;
     }
 
 }

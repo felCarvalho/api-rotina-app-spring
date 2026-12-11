@@ -42,10 +42,6 @@ public class Users {
         return userRole;
     }
 
-    public void setUserRole(List<UserRole> userRole) {
-        this.userRole = userRole;
-    }
-
     public UUID getId() {
         return id;
     }

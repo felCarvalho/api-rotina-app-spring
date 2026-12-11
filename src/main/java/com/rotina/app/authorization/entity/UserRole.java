@@ -27,4 +27,11 @@ public class UserRole extends BaseEntity {
         this.role = role;
     }
 
+    public void setUsers(Users users) {
+        this.users = users;
+    }
+
+    public Users getUsers() {
+        return users;
+    }
 }

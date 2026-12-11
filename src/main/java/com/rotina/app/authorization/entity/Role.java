@@ -54,11 +54,6 @@ public class Role {
     @Transient
     private Instant now = Instant.now();
 
-    public void setCreatedAt() {
-        this.createdAt = now;
-        this.updatedAt = now;
-    }
-
     public Instant getUpdatedAt() {
         return updatedAt;
     }
